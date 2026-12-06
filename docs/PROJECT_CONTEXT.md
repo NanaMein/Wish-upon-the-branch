@@ -10,24 +10,34 @@ merges into or pushes to `main`/`master`.
 
 ## Stack and project shape
 
-- OpenCode V2 configuration and Markdown instructions.
+- OpenCode V2 configuration, project instructions, plugins, commands, and skills.
 - The default OpenCode agent is `build`; Wish workflow entry points should
   target or preserve it.
+- The repository root has no Python project manifest or lockfile. OpenCode-only
+  Python tooling (Graphify) is isolated in `.opencode/` with its own UV project,
+  Python version pin, lockfile, and generated virtual environment. Graphify
+  commands select that environment explicitly while keeping the target
+  repository as the working directory.
 - Bun-based installation is a desired future distribution path; no installer
-  or package manifest is present yet.
+  is present yet.
 - Current project tree:
 
   ```text
   .
+  ├── .gitignore
   ├── AGENTS.md
   ├── .opencode/
   │   ├── opencode.jsonc
-  │   ├── opencode.txt
-  │   ├── commands/
-  │   │   └── wish.md
+  │   ├── .python-version
+  │   ├── pyproject.toml
+  │   ├── uv.lock
+  │   ├── plugins/graphify.js
+  │   ├── commands/wish.md
   │   └── skills/
-  │       └── wish-loop/
-  │           └── SKILL.md
+  │       ├── graphify/{SKILL.md, references/}
+  │       └── wish-loop/SKILL.md
+  ├── src/wish_upon_my_branch/__init__.py
+  ├── README.md
   └── docs/
       ├── PROJECT_CONTEXT.md
       └── WISH_PLAN.md
@@ -51,9 +61,12 @@ merges into or pushes to `main`/`master`.
   work into an OS Temp worktree unless necessary to protect existing changes;
   if isolation is needed, clearly communicate the location and avoid leaving
   the user with two confusing active working copies.
+- Run Graphify only through `uv run --project .opencode graphify ...`; do not
+  depend on a global Graphify installation. Keep the target repository as the
+  working directory while UV selects the isolated tool environment.
 
 ## Verification status
 
-The repository is currently documentation/configuration-first. No automated
-test suite or installer is present yet. Validate workflow behavior with real
-prompts in disposable repositories before declaring the installable MVP proven.
+No automated test suite or installer is present yet. The isolated Graphify
+runtime, CLI resolution, UV lock, and OpenCode config are verified locally;
+end-to-end workflow scenarios in disposable repositories remain a follow-up.
