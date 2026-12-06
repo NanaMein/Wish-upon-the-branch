@@ -2,7 +2,7 @@
 
 ## Active Wish — Isolate Graphify's OpenCode runtime
 
-**Status:** Implemented; awaiting user acceptance
+**Status:** Accepted; integrated into `feat/update-graphify-file-structure-and-agent-config`; `main` untouched
 **Attempt:** 3/3 — pattern recognition
 **Base branch:** `feat/update-graphify-file-structure-and-agent-config`
 **Integration branch:** `feat/update-graphify-file-structure-and-agent-config`
@@ -91,7 +91,9 @@ root working directory.
 
 ### Acceptance
 
-Awaiting the user's confirmation after implementation and verification.
+The user confirmed the Wish was granted. The Wish branch was fast-forwarded
+into `feat/update-graphify-file-structure-and-agent-config`; no changes were
+merged into or pushed to `main`.
 
 ## Previous Wish — Align and operationalize the Wish workflow
 
