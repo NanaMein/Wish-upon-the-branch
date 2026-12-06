@@ -125,12 +125,14 @@ the agent avoided unnecessary questions.
 
 This project has a knowledge graph at graphify-out/ with god nodes, community structure, and cross-file relationships.
 
-When the user types `/graphify`, use the installed graphify skill or instructions before doing anything else.
+When the user types `/graphify`, use this repository's `.opencode/skills/graphify/SKILL.md` before doing anything else.
 
 Rules:
-- When graphify-out/graph.json exists, run `graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `graphify path "<A>" "<B>"` for relationships and `graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
+- This repository's Graphify runtime is the UV project in `.opencode/`. For every Graphify CLI command, use `uv run --project .opencode graphify ...`; never rely on a bare `graphify` command or a Graphify installation on the machine. UV creates/synchronizes `.opencode/.venv` from `.opencode/pyproject.toml` and `.opencode/uv.lock` on first use. The machine needs `uv` on `PATH` and network access (unless the required packages and Python are already cached). UV may provision the pinned Python 3.12. If `uv` is unavailable, report that prerequisite; do not fall back to a global Graphify.
+- Keep the shell working directory at the repository root when querying/building this repository. `--project .opencode` selects the tool environment without changing the working directory, so Graphify still reads the repository's `graphify-out/`.
+- When graphify-out/graph.json exists, run `uv run --project .opencode graphify query "<question>"` before your first grep, search or source-file read for a codebase question, and put this rule in every subagent prompt that explores code. Read raw files only for lines the graph or an earlier read already located. Use `uv run --project .opencode graphify path "<A>" "<B>"` for relationships and `uv run --project .opencode graphify explain "<concept>"` for focused concepts. When the answer is under a Markdown heading, `uv run --project .opencode graphify section "<heading>"` prints that section's text, so the .md need not be opened. These return a scoped subgraph, usually much smaller than GRAPH_REPORT.md or raw grep output.
 - Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- After modifying code, run `uv run --project .opencode graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.

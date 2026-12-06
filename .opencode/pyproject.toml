@@ -1,0 +1,14 @@
+[project]
+name = "wish-upon-my-branch-opencode-tools"
+version = "0.1.0"
+description = "Isolated Python tooling for this OpenCode setup"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "graphifyy>=0.9.126",
+]
+
+[tool.uv]
+package = false

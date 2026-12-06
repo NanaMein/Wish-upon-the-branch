@@ -1,0 +1,56 @@
+{
+  ".opencode/pyproject.toml": {
+    "mtime": 1796521717.073176,
+    "seen": 1796523238.363677,
+    "ast_hash": "30368b8faa07ff937d39b2e0d3a2807f",
+    "semantic_hash": ""
+  },
+  "src/wish_upon_my_branch/__init__.py": {
+    "mtime": 1796478886.3832662,
+    "seen": 1796523238.363677,
+    "ast_hash": "eedfe1f27ef59923496b70fc0cd303d4",
+    "semantic_hash": ""
+  },
+  ".opencode/_opencode.txt": {
+    "mtime": 1796136806.1454904,
+    "seen": 1796523238.363677,
+    "ast_hash": "71b6d266c680429ec155158fa9edad16",
+    "semantic_hash": ""
+  },
+  ".opencode/commands/wish.md": {
+    "mtime": 1796147488.9786143,
+    "seen": 1796523238.363677,
+    "ast_hash": "606ce51714f19b6711dcf2be9daec75b",
+    "semantic_hash": ""
+  },
+  ".opencode/skills/wish-loop/SKILL.md": {
+    "mtime": 1796147488.9817307,
+    "seen": 1796523238.363677,
+    "ast_hash": "936eb528c1319732bc07029bfe62b514",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1796524138.3110008,
+    "seen": 1796524169.6282647,
+    "ast_hash": "c0d95c072f697378c8aa3f7319528118",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1796478886.3893313,
+    "seen": 1796523238.363677,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "docs/PROJECT_CONTEXT.md": {
+    "mtime": 1796523949.2070503,
+    "seen": 1796524004.0825222,
+    "ast_hash": "e2e66bdb7435ccb71b95f8b4280811ab",
+    "semantic_hash": ""
+  },
+  "docs/WISH_PLAN.md": {
+    "mtime": 1796524046.123969,
+    "seen": 1796524169.6282647,
+    "ast_hash": "0535dc2ee5c450cc0ee750e46be6457e",
+    "semantic_hash": ""
+  }
+}
